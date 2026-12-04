@@ -22,8 +22,8 @@ describe('@rdfjs/fetch', () => {
 
     nock('http://example.org')
       .get('/formats-common')
-      .reply(200, function () {
-        accept = this.req.headers.accept
+      .reply(200, request => {
+        accept = request.headers.get('accept')
 
         return [200, '{}']
       })
@@ -49,8 +49,8 @@ describe('@rdfjs/fetch', () => {
 
     nock('http://example.org')
       .get('/formats-options')
-      .reply(200, function () {
-        accept = this.req.headers.accept
+      .reply(200, request => {
+        accept = request.headers.get('accept')
 
         return [200, '{}']
       })
